@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The VA Condition Guide — Your VA claim, condition by condition</title>
+<meta name="description" content="An independent, plain-English guide: how VA rates 12 common conditions, what the C&P examiner measures, and the proof to bring. 2027 edition.">
+<!-- PIXEL: entra aqui no <head>, logo na abertura, quando a conta de anúncios separada estiver criada -->
+<link rel="preload" as="font" type="font/woff2" href="fonts/oswald-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/libre-franklin-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="img/cover.webp">
+<style>
+@font-face{font-family:Oswald;font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Oswald;font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:400;font-display:swap;src:url(fonts/libre-franklin-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:600;font-display:swap;src:url(fonts/libre-franklin-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:800;font-display:swap;src:url(fonts/libre-franklin-latin-800-normal.woff2) format("woff2")}
+:root{--navy:#0A3161;--navy2:#13417d;--red:#B31942;--red2:#951436;--cream:#F7F3EA;--paper:#FFFDF8;--green:#2E7D32;--gold:#C9A227;--ink:#1c2533;--muted:#55606f;--line:#e4dccb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{font-family:"Libre Franklin",system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+h1,h2,h3,.disp{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.3px;color:var(--navy);line-height:1.05}
+h2{font-size:30px;text-align:center;margin-bottom:12px}
+.eyebrow{display:block;text-align:center;font:600 12px/1 "Libre Franklin";letter-spacing:2.5px;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.lead{text-align:center;color:var(--muted);font-size:16px;max-width:460px;margin:0 auto}
+section{padding:44px 0}
+.stripes{height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 22px,#fff 22px 44px)}
+.rule{height:5px;background:repeating-linear-gradient(90deg,var(--red) 0 14px,var(--cream) 14px 22px,var(--navy) 22px 36px,var(--cream) 36px 44px);opacity:.85}
+/* top bar */
+.topbar{background:var(--red);color:#fff;text-align:center;font:600 14px/1 "Libre Franklin";padding:9px 8px}
+.topbar b{background:#fff;color:var(--red);border-radius:4px;padding:3px 7px;margin-left:6px;font-weight:800}
+/* hero */
+.hero{position:relative;padding:12px 0 30px;background:var(--cream);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(10,49,97,.07) 1.2px,transparent 1.6px);background-size:22px 22px;pointer-events:none}
+.hero .wrap{position:relative;text-align:center}
+.tag{display:inline-block;border:2px solid var(--navy);color:var(--navy);font:700 11px/1 "Libre Franklin";letter-spacing:2px;text-transform:uppercase;padding:6px 10px;border-radius:4px;background:var(--paper)}
+.tag i{color:var(--red);font-style:normal}
+.hero h1{font-size:37px;margin:8px 0 5px}
+.hero h1 span{color:var(--red)}
+.sub{font-size:15px;line-height:1.4;color:var(--ink);max-width:460px;margin:0 auto}
+.sub b{color:var(--navy)}
+/* carousel */
+.car{position:relative;margin:8px auto 2px;height:186px;max-width:420px;touch-action:pan-y}
+.car img{position:absolute;top:0;left:50%;height:180px;width:auto;border-radius:6px;box-shadow:0 10px 24px rgba(10,49,97,.25);transition:transform .6s ease,opacity .6s ease;opacity:0;transform:translateX(-50%) scale(.8)}
+.car img.on{opacity:1;transform:translateX(-50%) scale(1);z-index:3}
+.car img.l{opacity:.75;transform:translateX(-122%) scale(.78) rotate(-5deg);z-index:2}
+.car img.r{opacity:.75;transform:translateX(22%) scale(.78) rotate(5deg);z-index:2}
+.dots{display:flex;gap:6px;justify-content:center;margin:6px 0 2px}
+.dots span{width:7px;height:7px;border-radius:50%;background:#cfc6b2}
+.dots span.on{background:var(--red)}
+.car,.hero{overflow:hidden}
+/* price + button */
+.price{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 6px}
+.price .old{color:var(--muted);text-decoration:line-through;font-size:18px}
+.price .now{font:700 30px/1 Oswald;color:var(--navy)}
+.price .flag{background:var(--gold);color:#3a2c00;font:800 11px/1 "Libre Franklin";letter-spacing:1px;padding:5px 7px;border-radius:3px}
+.btn{display:block;width:100%;max-width:524px;margin:0 auto;background:linear-gradient(#FDB81E,#E39E0B);color:#0B1F38;text-decoration:none;border-radius:6px;padding:19px 14px;text-align:center;box-shadow:0 6px 0 #146442,0 12px 26px rgba(183,134,43,.35);transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #146442}
+.btn strong{display:block;font:800 19px/1.15 "Libre Franklin"}
+.btn small{display:block;font:600 12.5px/1.3 "Libre Franklin";margin-top:4px}
+.once{font-size:12.5px;color:var(--muted);margin-top:8px}
+/* bullets */
+.checks{list-style:none;text-align:left;max-width:460px;margin:22px auto 0;display:grid;gap:10px}
+.checks li{display:flex;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15.5px}
+.checks li:before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:1px}
+.checks b{color:var(--navy)}
+/* dog-tag trust grid */
+.tags6{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;margin:18px auto 0;text-align:left}
+.dt{position:relative;background:linear-gradient(160deg,#fbfbfb,#e9ecef);border:1px solid #c9ced6;border-radius:16px 16px 16px 16px;padding:12px 10px 10px 30px;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.dt:before{content:"";position:absolute;left:10px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--cream);border:1.5px solid #aab1bb}
+.dt b{display:block;color:var(--navy);font-size:13.5px;margin-bottom:2px}
+.src{font-size:11.5px;color:var(--muted);max-width:460px;margin:16px auto 0;line-height:1.4}
+/* familiar */
+.pains{display:grid;gap:10px;margin-top:18px}
+.pain{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border-left:5px solid var(--red);padding:13px 14px;border-radius:0 10px 10px 0;font-size:16px}
+.pain:before{content:"✕";font:700 15px/1 "Libre Franklin";color:var(--red);margin-top:3px}
+.closer{margin-top:18px;text-align:center;font:700 22px/1.15 Oswald;text-transform:uppercase;color:var(--navy)}
+.closer span{color:var(--red)}
+/* chapters */
+.navyband{background:var(--navy);color:#fff}
+.navyband h2{color:#fff}
+.navyband .lead{color:#cfd8e6}
+.navyband .eyebrow{color:#f2c94c}
+.shelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 0 8px}
+.shelf img{flex:0 0 62%;max-width:250px;scroll-snap-align:center;border-radius:6px;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.tabs span{font:700 11px/1 "Libre Franklin";letter-spacing:1px;text-transform:uppercase;padding:7px 9px;border-radius:5px 5px 0 0;background:#fff;color:var(--navy)}
+.tabs span:nth-child(3n+1){background:var(--red);color:#fff}
+.tabs span:nth-child(3n+2){background:#f2c94c;color:#3a2c00}
+/* features */
+.feat{display:grid;gap:12px;margin:18px 0 22px}
+.f{display:flex;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}
+.f .n{flex:0 0 40px;height:40px;border-radius:8px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px/1 Oswald}
+.f h3{font-size:19px;margin-bottom:3px}
+.f p{font-size:15px;color:var(--muted)}
+/* for you */
+.want{list-style:none;display:grid;gap:9px;margin:16px 0}
+.want li{display:flex;gap:10px;font-size:16px;align-items:flex-start}
+.want li:before{content:"★";color:var(--gold);font-size:17px;line-height:1.3}
+.who{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 22px}
+.who span{background:var(--paper);border:1.5px solid var(--navy);color:var(--navy);font:600 13px/1 "Libre Franklin";padding:8px 11px;border-radius:30px}
+/* inside */
+.sample{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:16px}
+.sample img{width:100%}
+.sample .cap{padding:14px}
+.sample .lbl{font:700 11px/1 "Libre Franklin";letter-spacing:1.5px;color:var(--red);text-transform:uppercase}
+.sample h3{font-size:21px;margin:6px 0 4px}
+.sample p{font-size:15px;color:var(--muted)}
+/* bonuses */
+.bonus{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.b{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.b img{border-radius:6px;margin-bottom:8px;box-shadow:0 6px 14px rgba(10,49,97,.18)}
+.b .num{font:700 11px/1 "Libre Franklin";letter-spacing:1.5px;color:var(--red)}
+.b h3{font-size:16.5px;margin:5px 0}
+.b p{font-size:12.5px;color:var(--muted);line-height:1.35}
+.b .meta{font-size:11.5px;color:var(--muted);margin-top:6px}
+.b .val{margin-top:6px;font-size:13px}
+.b .val s{color:var(--muted)}
+.b .val b{color:var(--green)}
+.total{margin-top:14px;background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center;font:700 20px/1.2 Oswald;text-transform:uppercase}
+.total s{opacity:.7}
+.total b{color:#f2c94c}
+/* offer */
+.offer{background:var(--navy)}
+.offer h2{color:#fff}
+.offer .eyebrow{color:#f2c94c}
+.ribbon{text-align:center;color:#fff;font-size:14px;margin-bottom:16px}
+.ribbon b{background:var(--red);padding:4px 8px;border-radius:4px;margin-right:6px}
+.plan{background:var(--paper);border-radius:16px;padding:18px 16px;position:relative}
+.plan.full{border:3px solid #f2c94c}
+.plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#f2c94c;color:#3a2c00;font:800 11px/1 "Libre Franklin";letter-spacing:1.5px;padding:7px 12px;border-radius:30px;white-space:nowrap}
+.plan h3{font-size:25px;text-align:center;margin-top:6px}
+.plan .plus{text-align:center;color:var(--red);font-weight:700;font-size:14px;margin:2px 0 10px}
+.kit{margin:6px auto 12px;width:100%}
+.inc{list-style:none;display:grid;gap:7px;font-size:14.5px}
+.inc li{display:flex;gap:8px}
+.inc li:before{content:"✓";color:var(--green);font-weight:800}
+.inc li.free{justify-content:space-between;background:#eef6ee;border-radius:6px;padding:6px 8px}
+.inc li.free:before{content:"🎁"}
+.inc li.free span{flex:1}
+.inc li.free em{font-style:normal;font:800 11px/1.8 "Libre Franklin";color:var(--green)}
+.pp{text-align:center;margin:14px 0 10px}
+.pp .was{color:var(--muted);font-size:14px}
+.pp .was s{font-size:16px}
+.pp .big{font:700 52px/1 Oswald;color:var(--navy)}
+.pp .big small{font-size:18px}
+.pp .one{font-size:13px;color:var(--muted)}
+.pay{display:flex;gap:6px;justify-content:center;margin:8px 0 10px;flex-wrap:wrap}
+.pay span{font:700 11px/1 "Libre Franklin";border:1px solid #c9ced6;border-radius:5px;padding:6px 8px;color:var(--navy);background:#fff}
+.seals{display:flex;justify-content:center;gap:14px;margin-top:10px;font-size:12px;color:var(--muted)}
+.seals span{display:flex;align-items:center;gap:4px}
+.seals svg{width:15px;height:15px;stroke:var(--navy)}
+.best{margin:14px auto 18px;text-align:center;color:#fff;font-size:14px;max-width:420px}
+.plan.basic{background:#f3f0e8}
+.plan.basic h3{font-size:21px;color:var(--navy)}
+.plan.basic .pp .big{font-size:40px;color:var(--navy)}
+/* math */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.col{border-radius:12px;padding:14px 12px}
+.col.bad{background:#f6e6e9;border:1px solid #e7bdc7}
+.col.good{background:#e8f2e8;border:1px solid #b9d7ba}
+.col .hd{font:700 11px/1.2 "Libre Franklin";letter-spacing:1px;text-transform:uppercase}
+.col.bad .hd{color:var(--red)}
+.col.good .hd{color:var(--green)}
+.col .amt{font:700 32px/1.1 Oswald;margin:6px 0 2px;color:var(--navy)}
+.col .note{font-size:12px;color:var(--muted);margin-bottom:8px}
+.col ul{list-style:none;display:grid;gap:6px;font-size:13.5px}
+.col.bad li:before{content:"✕ ";color:var(--red);font-weight:800}
+.col.good li:before{content:"✓ ";color:var(--green);font-weight:800}
+.vets{display:grid;gap:10px;margin-top:18px}
+.vet{display:flex;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}
+.vet .av{flex:0 0 46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font:700 18px/1 Oswald}
+.vet h3{font-size:17px}
+.vet p{font-size:13.5px;color:var(--muted)}
+.vet .r{font-weight:700;color:var(--green);font-size:14px}
+.fine{font-size:11.5px;color:var(--muted);margin-top:10px;text-align:center}
+/* guarantee */
+.guar{display:flex;gap:16px;align-items:center;background:var(--paper);border:2px dashed var(--navy);border-radius:14px;padding:16px}
+.seal{flex:0 0 92px;height:92px;border-radius:50%;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:4px solid #f2c94c;box-shadow:0 0 0 3px var(--navy)}
+.seal b{font:700 30px/1 Oswald}
+.seal span{font:700 9.5px/1.15 "Libre Franklin";letter-spacing:.5px;text-transform:uppercase}
+.guar h3{font-size:21px;margin-bottom:4px}
+.guar p{font-size:14.5px;color:var(--muted)}
+/* faq */
+details{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin-top:10px}
+summary{list-style:none;cursor:pointer;padding:14px 40px 14px 14px;font-weight:700;color:var(--navy);position:relative;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:14px;top:10px;font:700 22px/1 Oswald;color:var(--red)}
+details[open] summary:after{content:"–"}
+details p{padding:0 14px 14px;font-size:15px;color:var(--muted)}
+/* final */
+.final{text-align:center;background:var(--paper)}
+.final h2{font-size:28px}
+.final .sm{color:var(--muted);font-size:14px;margin-bottom:12px}
+footer{background:var(--navy);color:#cfd8e6;font-size:12px;line-height:1.5;padding:26px 0 30px;text-align:center}
+footer a{color:#fff}
+@media(min-width:700px){.hero h1{font-size:52px}h2{font-size:36px}.car{height:300px}.car img{height:292px}}
+</style>
+</head>
+<body>
+<div class="stripes"></div>
+<div class="topbar">⚡ Launch price available today only <b id="hoy">12/1</b></div>
+
+<!-- 1 · HERO -->
+<header class="hero">
+ <div class="wrap">
+  <span class="tag">2027 Edition · <i>By condition</i></span>
+  <h1>The VA <span>Condition</span> Guide</h1>
+  <p class="sub">See <b>exactly how VA rates your condition</b>, what the examiner measures and the proof to bring. <b>No consultant taking a cut of your back pay.</b></p>
+  <div class="car" id="car">
+   <img src="img/cover.webp" alt="The VA Condition Guide cover" width="440" height="660" fetchpriority="high">
+   <img src="img/p-knee.webp" alt="Knee chapter" width="440" height="660">
+   <img src="img/p-math.webp" alt="VA math page" width="440" height="660">
+   <img src="img/p-exam.webp" alt="C&P exam page" width="440" height="660">
+   <img src="img/p-itf.webp" alt="Intent to File page" width="440" height="660">
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="price"><span class="flag">TODAY ONLY</span><span class="old">$97</span><span class="now">$27</span></div>
+  <a class="btn" href="#offer"><strong>Get my VA Condition Guide</strong><small>Instant access · 30-day money-back guarantee</small></a>
+  <p class="once">One-time payment · No subscription · Instant PDF</p>
+
+  <ul class="checks">
+   <li><span><b>Knee, back, tinnitus, PTSD and 8 more:</b> how VA rates each one, in plain English</span></li>
+   <li><span><b>The C&amp;P exam, condition by condition:</b> what the examiner measures and how to describe your worst days accurately</span></li>
+   <li><span><b>Intent to File:</b> how to lock your start date while you gather your evidence</span></li>
+   <li><span><b>VA math:</b> why 50% + 30% is paid as 70%, and how to check your own letter</span></li>
+   <li><span><b>Secondary conditions:</b> when one rated condition leads to another claim</span></li>
+   <li><span><b>Denied or underrated?</b> Your 3 review options and the 1-year window that protects your back pay</span></li>
+   <li><span><b>VA's newest rates</b>, updated for the 2027 increase, from 10% to 100%</span></li>
+  </ul>
+
+  <div class="tags6">
+   <div class="dt"><b>Not from the VA</b>An independent, plain-English guide.</div>
+   <div class="dt"><b>Instant download</b>On the next screen + a copy by email.</div>
+   <div class="dt"><b>Made to print</b>Large type, tabbed by condition.</div>
+   <div class="dt"><b>Denied before?</b>Your 3 review options, step by step.</div>
+   <div class="dt"><b>Secure checkout</b>All major cards · Apple Pay · Google Pay</div>
+   <div class="dt"><b>Updated for 2027</b>New rates + free update if VA changes the rules.</div>
+  </div>
+  <p class="src">Every rule checked against 38 CFR Part 4 and VA.gov in December 2026 · Independent guide, not affiliated with the VA · Not a claims representative</p>
+ </div>
+</header>
+
+<div class="rule"></div>
+
+<!-- 2 · SOUND FAMILIAR -->
+<section>
+ <div class="wrap">
+  <span class="eyebrow">Does this sound familiar?</span>
+  <h2>You served. Then the paperwork started.</h2>
+  <div class="pains">
+   <div class="pain">You told the examiner you were "fine", because that's what you've said for 20 years.</div>
+   <div class="pain">The exam was over in minutes. The rating it produced stays with you for years.</div>
+   <div class="pain">You got 10% for something that hurts every single day, and nobody explained why.</div>
+   <div class="pain">You're not sure if your back, your sleep or the ringing in your ears even count.</div>
+   <div class="pain">Someone offered to "help", in exchange for a cut of your back pay.</div>
+  </div>
+  <p class="closer">Your claim isn't too complicated. <span>Nobody ever showed you how VA reads it.</span></p>
+ </div>
+</section>
+
+<!-- 3 · CHAPTERS -->
+<section class="navyband">
+ <div class="wrap">
+  <span class="eyebrow">12 condition chapters</span>
+  <h2>Find your condition. Follow the steps.</h2>
+  <p class="lead">Every chapter works the same way and ends with a "Your next step" box, so you act instead of just reading.</p>
+  <div class="tabs"><span>Knee</span><span>Back</span><span>Sciatica</span><span>Shoulder</span><span>Ankle</span><span>PTSD</span><span>Tinnitus</span><span>Hearing</span><span>Migraine</span><span>Sleep apnea</span><span>Scars</span><span>Stomach</span></div>
+  <div class="shelf">
+   <img src="img/p-knee.webp" alt="Knee chapter page" width="440" height="660" loading="eager">
+   <img src="img/p-ptsd.webp" alt="PTSD chapter page" width="440" height="660" loading="eager">
+   <img src="img/p-apnea.webp" alt="Sleep apnea chapter page" width="440" height="660" loading="eager">
+   <img src="img/p-tinnitus.webp" alt="Tinnitus chapter page" width="440" height="660" loading="eager">
+   <img src="img/cover.webp" alt="Guide cover" width="440" height="660" loading="eager">
+  </div>
+ </div>
+</section>
+
+<!-- 4 · EASY -->
+<section>
+ <div class="wrap">
+  <span class="eyebrow">What makes it easy</span>
+  <h2>Built to be understood on the first read</h2>
+  <div class="feat">
+   <div class="f"><div class="n">1</div><div><h3>Tabbed by condition</h3><p>Open straight to your knee, back or PTSD chapter. No reading the whole guide to find your answer.</p></div></div>
+   <div class="f"><div class="n">2</div><div><h3>Red flags marked</h3><p>Every chapter marks, in red, the mistakes that get claims denied or underrated.</p></div></div>
+   <div class="f"><div class="n">3</div><div><h3>The exam, decoded</h3><p>What the examiner measures for each condition, so you walk in knowing what matters.</p></div></div>
+   <div class="f"><div class="n">4</div><div><h3>Real numbers in dollars</h3><p>Mike, Linda and Earl walk through each step and what it's worth at 2027 rates.</p></div></div>
+  </div>
+  <a class="btn" href="#offer"><strong>Get my VA Condition Guide</strong><small>Instant access · 30-day money-back guarantee</small></a>
+ </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- 5 · FOR YOU -->
+<section>
+ <div class="wrap">
+  <span class="eyebrow">Who it's for</span>
+  <h2>This guide is for you if you want to…</h2>
+  <ul class="want">
+   <li>Know how VA rates your condition before the exam, not after the letter</li>
+   <li>Walk into your C&amp;P exam prepared and honest about your worst days</li>
+   <li>Find the secondary conditions you may be leaving on the table</li>
+   <li>Check your combined rating and back pay yourself</li>
+   <li>Never sign away a percentage of your back pay</li>
+  </ul>
+  <div class="who"><span>Knee, back &amp; joints</span><span>PTSD &amp; mental health</span><span>Sleep, hearing &amp; tinnitus</span><span>Family helping a veteran</span></div>
+  <a class="btn" href="#offer"><strong>Get instant access</strong><small>Instant access · 30-day money-back guarantee</small></a>
+ </div>
+</section>
+
+<!-- 6 · INSIDE -->
+<section style="padding-top:10px">
+ <div class="wrap">
+  <span class="eyebrow">A look inside</span>
+  <h2>What it looks like inside</h2>
+  <div class="sample"><img src="img/p-knee.webp" alt="Knee chapter" width="440" height="660" loading="eager"><div class="cap"><span class="lbl">Knee chapter</span><h3>One knee, up to three ratings</h3><p>Bending, straightening and instability are rated separately. See the degrees VA uses for each one.</p></div></div>
+  <div class="sample"><img src="img/p-math.webp" alt="VA math page" width="440" height="660" loading="eager"><div class="cap"><span class="lbl">VA math</span><h3>Why 50% + 30% is paid as 70%</h3><p>The combined ratings table, step by step, so you can check the number on your letter.</p></div></div>
+  <div class="sample"><img src="img/p-exam.webp" alt="Exam page" width="440" height="660" loading="eager"><div class="cap"><span class="lbl">C&amp;P exam</span><h3>Your worst day, described accurately</h3><p>What to bring, what the examiner asks and how to answer without minimizing or exaggerating.</p></div></div>
+  <div style="margin-top:22px"><a class="btn" href="#offer"><strong>Get instant access</strong><small>Instant access · 30-day money-back guarantee</small></a></div>
+ </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- 7 · BONUSES -->
+<section>
+ <div class="wrap">
+  <span class="eyebrow">Only when you order today</span>
+  <h2>4 bonuses included free</h2>
+  <p class="lead">All included in the Complete Guide, at no extra cost.</p>
+  <div class="bonus">
+   <div class="b"><img src="img/b1.webp" alt="Bonus 1" width="400" height="600" loading="eager"><span class="num">BONUS 1</span><h3>C&amp;P Exam Day Kit</h3><p>Before, during and after: a checklist, the questions to expect and what to bring.</p><div class="meta">4 pages · Checklist</div><div class="val"><s>$19</s> <b>FREE today</b></div></div>
+   <div class="b"><img src="img/b2.webp" alt="Bonus 2" width="400" height="600" loading="eager"><span class="num">BONUS 2</span><h3>Secondary Conditions Finder</h3><p>Conditions that are commonly claimed together, and what VA needs to connect them.</p><div class="meta">2 pages · Chart</div><div class="val"><s>$17</s> <b>FREE today</b></div></div>
+   <div class="b"><img src="img/b3.webp" alt="Bonus 3" width="400" height="600" loading="eager"><span class="num">BONUS 3</span><h3>Statement Builder</h3><p>Your personal statement and a buddy statement outline, in your own words.</p><div class="meta">2 pages · Fill-in</div><div class="val"><s>$12</s> <b>FREE today</b></div></div>
+   <div class="b"><img src="img/b4.webp" alt="Bonus 4" width="400" height="600" loading="eager"><span class="num">BONUS 4</span><h3>30-Day Flare-Up Diary</h3><p>One line a day, so your exam reflects your real bad days, not just today.</p><div class="meta">2 pages · Printable</div><div class="val"><s>$9</s> <b>FREE today</b></div></div>
+  </div>
+  <div class="total">Total bonus value <s>$57</s> · <b>Free today</b></div>
+ </div>
+</section>
+
+<!-- 8 · OFFER -->
+<section class="offer" id="offer">
+ <div class="wrap">
+  <span class="eyebrow">⚡ Today's offer</span>
+  <h2>Get your VA Condition Guide</h2>
+  <p class="ribbon"><b>LAUNCH DISCOUNT</b><br><span style="display:inline-block;margin-top:8px">Valid today only, <span id="hoy2">December 1</span></span></p>
+  <div class="plan full">
+   <span class="badge">COMPLETE · BEST VALUE</span>
+   <h3>The VA Condition Guide</h3>
+   <p class="plus">+ 4 free bonuses</p>
+   <img class="kit" src="img/kit.webp" alt="The VA Condition Guide and 4 bonuses" width="1347" height="903" loading="eager">
+   <ul class="inc">
+    <li>12 condition chapters: knee, back, sciatica, shoulder, ankle, PTSD, tinnitus, hearing loss, migraine, sleep apnea, scars, stomach</li>
+    <li>Start here: Intent to File, the 3 things every claim needs, 2027 rates</li>
+    <li>VA math: combined ratings, the bilateral factor, dependents</li>
+    <li>Filing and the exam: VA.gov step by step, the C&amp;P exam, tracking your claim</li>
+    <li>Decisions: reading your letter, the 3 reviews, asking for an increase</li>
+    <li class="free"><span>Bonus 1: C&amp;P Exam Day Kit</span><em>FREE</em></li>
+    <li class="free"><span>Bonus 2: Secondary Conditions Finder</span><em>FREE</em></li>
+    <li class="free"><span>Bonus 3: Statement Builder</span><em>FREE</em></li>
+    <li class="free"><span>Bonus 4: 30-Day Flare-Up Diary</span><em>FREE</em></li>
+    <li class="free"><span>Free update if VA changes the sleep apnea, tinnitus or mental health rules</span><em>INCLUDED</em></li>
+   </ul>
+   <div class="pp"><div class="was">Regular price <s>$97</s> · today only:</div><div class="big">$27 <small>USD</small></div><div class="one">One-time payment · No subscription</div></div>
+   <div class="pay"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>Apple Pay</span><span>Google Pay</span></div>
+   <a class="btn" href="#CHECKOUT_COMPLETE"><strong>Get the Complete Guide</strong><small>Instant access</small></a>
+   <div class="seals">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Secure checkout</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Instant access</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>30-day guarantee</span>
+   </div>
+  </div>
+  <p class="best">For $10 more you get the 4 bonuses, including the Exam Day Kit.</p>
+  <div class="plan basic">
+   <h3>The VA Condition Guide (Basic)</h3>
+   <ul class="inc" style="margin-top:10px"><li>The guide only, without the 4 bonuses</li></ul>
+   <div class="pp"><div class="big">$17 <small>USD</small></div></div>
+   <a class="btn" href="#CHECKOUT_BASIC"><strong>Get the Basic Guide</strong><small>Instant access</small></a>
+  </div>
+ </div>
+</section>
+
+<!-- 9 · DO THE MATH -->
+<section>
+ <div class="wrap">
+  <span class="eyebrow">Do the math</span>
+  <h2>A claim consultant vs. your guide, once</h2>
+  <div class="vs">
+   <div class="col bad"><span class="hd">Claim consultant</span><div class="amt">≈ $5,900</div><div class="note">5× a 50% monthly increase, a common fee</div><ul><li>Paid out of your own back pay</li><li>Charged as a multiple of your increase</li><li>Not allowed to charge for initial VA claim help</li><li>You still don't know how you were rated</li></ul></div>
+   <div class="col good"><span class="hd">The VA Condition Guide</span><div class="amt">$27</div><div class="note">one time</div><ul><li>You know how VA rates your condition</li><li>You arrive prepared, alone or with a free VSO</li><li>Yours to keep, with 2027 rates</li></ul></div>
+  </div>
+  <p style="text-align:center;margin-top:20px;font-weight:700;color:var(--navy)">Three veterans in the guide, and what each step is worth:</p>
+  <div class="vets">
+   <div class="vet"><div class="av">M</div><div><h3>Mike · Army</h3><p>Back 40%, knee 20%, tinnitus 10%. Not 70%: VA math pays him at 60%.</p><span class="r">Combined rating checked step by step</span></div></div>
+   <div class="vet"><div class="av">L</div><div><h3>Linda · Air Force</h3><p>Sleep apnea claimed as a secondary condition. What VA needs to connect the two.</p><span class="r">The link most claims are missing</span></div></div>
+   <div class="vet"><div class="av">E</div><div><h3>Earl · Vietnam era</h3><p>Hearing loss and tinnitus, filed for the first time 50 years after service.</p><span class="r">It's not too late to file</span></div></div>
+  </div>
+  <p class="fine">Illustrative examples. Your rating depends on your own evidence and VA's decision.</p>
+ </div>
+</section>
+
+<!-- 10 · GUARANTEE -->
+<section style="padding-top:0">
+ <div class="wrap">
+  <div class="guar"><div class="seal"><b>30</b><span>Day<br>money back</span></div><div><h3>The risk is on us</h3><p>Read it for 30 days. If it isn't for you, send one email and you get 100% of your money back. No questions, no forms.</p></div></div>
+ </div>
+</section>
+
+<!-- 11 · FAQ -->
+<section style="padding-top:10px">
+ <div class="wrap">
+  <span class="eyebrow">Questions</span>
+  <h2>Frequently asked questions</h2>
+  <details><summary>Is this from the VA?</summary><p>No. It's an independent educational guide that explains VA's own published rules in plain English. We will never ask for your VA.gov, ID.me or Login.gov details.</p></details>
+  <details><summary>Can't I get free help?</summary><p>Yes, and you should know about it. Accredited Veterans Service Organizations (VSOs) help for free, and filing a claim is free. The guide helps you understand your condition and arrive prepared, whether you file alone or with a VSO.</p></details>
+  <details><summary>Is it safe to pay?</summary><p>Yes. Checkout is encrypted and accepts all major cards, Apple Pay and Google Pay. You get a receipt by email and you're covered by the 30-day money-back guarantee.</p></details>
+  <details><summary>I was already denied. Is it for me?</summary><p>Yes. The Decisions chapter walks you through reading your letter and choosing between a Supplemental Claim, a Higher-Level Review and a Board Appeal, and the 1-year window to keep your effective date.</p></details>
+  <details><summary>Does it cover my condition?</summary><p>It has full chapters on 12 of the most common conditions VA rates: knee, back, sciatica, shoulder, ankle, PTSD, tinnitus, hearing loss, migraine, sleep apnea, scars and stomach. The process chapters (filing, the exam, VA math, reviews) apply to any condition.</p></details>
+  <details><summary>Is this legal or medical advice?</summary><p>No. It's general education. It doesn't file or prepare claims for you, it makes no promise about any rating, and it tells you when free accredited help is the right next step.</p></details>
+  <details><summary>Can I print it?</summary><p>Yes. It's a PDF in US Letter size with large type and condition tabs. It reads well on your phone and prints at home or at any print shop.</p></details>
+  <details><summary>How do I receive it?</summary><p>Right after checkout you get your download page with the guide and the bonuses ready to open, plus a copy by email. Instant access.</p></details>
+ </div>
+</section>
+
+<!-- 12 · FINAL CTA -->
+<section class="final">
+ <div class="wrap">
+  <h2>Your whole claim, mapped by condition, for less than 5 days of a 10% rating</h2>
+  <p class="sm">A 10% rating pays about $180 a month. The guide costs $27, once.</p>
+  <div class="price"><span class="flag">TODAY ONLY</span><span class="old">$97</span><span class="now">$27</span></div>
+  <a class="btn" href="#offer"><strong>Get instant access</strong><small>Cards · Apple Pay · Google Pay · 30-day guarantee</small></a>
+ </div>
+</section>
+
+<!-- 13 · FOOTER -->
+<footer>
+ <div class="wrap">
+  <p>The VA Condition Guide © 2026. All rights reserved.</p>
+  <p style="margin-top:8px">Independent educational guide. Not legal or medical advice. Not affiliated with, endorsed by or a part of the U.S. Department of Veterans Affairs or any government agency. Not an accredited claims agent or representative. We do not file, prepare or present claims.</p>
+  <p style="margin-top:8px"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refund policy</a> · <a href="terms.html#contact">Contact</a></p>
+ </div>
+</footer>
+<div class="stripes"></div>
+
+<script>
+(function(){
+ var d=new Date(),m=["January","February","March","April","May","June","July","August","September","October","November","December"];
+ document.getElementById('hoy').textContent=(d.getMonth()+1)+'/'+d.getDate();
+ document.getElementById('hoy2').textContent=m[d.getMonth()]+' '+d.getDate();
+ var c=document.getElementById('car'),im=[].slice.call(c.querySelectorAll('img')),dots=document.getElementById('dots'),i=0,hold=false,t;
+ im.forEach(function(_,k){var s=document.createElement('span');dots.appendChild(s)});
+ var ds=[].slice.call(dots.children);
+ function draw(){var n=im.length;im.forEach(function(e,k){e.className=k===i?'on':(k===(i-1+n)%n?'l':(k===(i+1)%n?'r':''))});ds.forEach(function(e,k){e.className=k===i?'on':''})}
+ function next(){if(!hold){i=(i+1)%im.length;draw()}}
+ draw();t=setInterval(next,2600);
+ var x0=null,stop=false;
+ function pause(){hold=true;stop=true;clearInterval(t)}
+ c.addEventListener('touchstart',function(e){pause();x0=e.touches[0].clientX},{passive:true});
+ c.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>30){i=(i+(dx<0?1:im.length-1))%im.length;hold=false;var h=i;draw();hold=true}},{passive:true});
+ c.addEventListener('mousedown',pause);
+ c.addEventListener('click',function(e){var r=c.getBoundingClientRect();if(e.clientX>r.left+r.width*0.7){i=(i+1)%im.length;draw()}else if(e.clientX<r.left+r.width*0.3){i=(i+im.length-1)%im.length;draw()}});
+})();
+(function(){var sh=document.querySelector('.shelf');if(!sh)return;var stop=false,t=setInterval(function(){if(stop)return;var it=sh.children,w=it[0].getBoundingClientRect().width+12;var n=Math.round(sh.scrollLeft/w)+1;if(n>=it.length)n=0;sh.scrollTo({left:n*w,behavior:'smooth'})},2600);
+['touchstart','mousedown','wheel'].forEach(function(ev){sh.addEventListener(ev,function(){stop=true;clearInterval(t)},{passive:true})});})();
+</script>
+</body>
+</html>
