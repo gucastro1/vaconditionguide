@@ -27,11 +27,12 @@ h2{font-size:30px;text-align:center;margin-bottom:12px}
 .eyebrow{display:block;text-align:center;font:600 12px/1 "Libre Franklin";letter-spacing:2.5px;text-transform:uppercase;color:var(--red);margin-bottom:10px}
 .lead{text-align:center;color:var(--muted);font-size:16px;max-width:460px;margin:0 auto}
 section{padding:44px 0}
-.stripes{height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 22px,#fff 22px 44px)}
-.rule{height:5px;background:repeating-linear-gradient(90deg,var(--red) 0 14px,var(--cream) 14px 22px,var(--navy) 22px 36px,var(--cream) 36px 44px);opacity:.85}
+.flagbar{position:relative;height:18px;background:repeating-linear-gradient(180deg,var(--red) 0 2.57px,#fff 2.57px 5.14px)}
+.flagbar:before{content:"";position:absolute;left:0;top:0;bottom:0;width:34%;max-width:240px;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9'%3E%3Cpath fill='%23fff' d='M3 1.2l.6 1.5 1.6.1-1.2 1 .4 1.6L3 4.5l-1.4.9.4-1.6-1.2-1 1.6-.1z'/%3E%3Cpath fill='%23fff' d='M9 5.7l.6 1.5 1.6.1-1.2 1 .4 1.6L9 9l-1.4.9.4-1.6-1.2-1 1.6-.1z'/%3E%3C/svg%3E") 0 0/12px 9px repeat}
+.rule{height:10px;background:repeating-linear-gradient(180deg,var(--red) 0 2px,#fff 2px 4px);border-top:1px solid #fff}
 /* top bar */
-.topbar{background:var(--red);color:#fff;text-align:center;font:600 14px/1 "Libre Franklin";padding:9px 8px}
-.topbar b{background:#fff;color:var(--red);border-radius:4px;padding:3px 7px;margin-left:6px;font-weight:800}
+.topbar{background:var(--navy);color:#fff;text-align:center;font:600 14px/1 "Libre Franklin";padding:9px 8px}
+.topbar b{background:var(--red);color:#fff;border-radius:4px;padding:3px 7px;margin-left:6px;font-weight:800}
 /* hero */
 .hero{position:relative;padding:12px 0 30px;background:var(--cream);overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(10,49,97,.07) 1.2px,transparent 1.6px);background-size:22px 22px;pointer-events:none}
@@ -42,29 +43,33 @@ section{padding:44px 0}
 .hero h1 span{color:var(--red)}
 .sub{font-size:15px;line-height:1.4;color:var(--ink);max-width:460px;margin:0 auto}
 .sub b{color:var(--navy)}
-/* carousel */
-.car{position:relative;margin:8px auto 2px;height:186px;max-width:420px;touch-action:pan-y}
-.car img{position:absolute;top:0;left:50%;height:180px;width:auto;border-radius:6px;box-shadow:0 10px 24px rgba(10,49,97,.25);transition:transform .6s ease,opacity .6s ease;opacity:0;transform:translateX(-50%) scale(.8)}
-.car img.on{opacity:1;transform:translateX(-50%) scale(1);z-index:3}
-.car img.l{opacity:.75;transform:translateX(-122%) scale(.78) rotate(-5deg);z-index:2}
-.car img.r{opacity:.75;transform:translateX(22%) scale(.78) rotate(5deg);z-index:2}
-.dots{display:flex;gap:6px;justify-content:center;margin:6px 0 2px}
-.dots span{width:7px;height:7px;border-radius:50%;background:#cfc6b2}
-.dots span.on{background:var(--red)}
-.car,.hero{overflow:hidden}
+/* fan mockup (stacked sheets, lift on hover/tap) */
+.fan{position:relative;aspect-ratio:100/68;margin:6px auto 2px;width:100%;max-width:400px}
+.fan .fc{position:absolute;bottom:0;left:50%;width:34%;transform-origin:50% 100%;transform:translateX(-50%) translateX(var(--x)) rotate(var(--r));cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fan .fc img{width:100%;border-radius:6px;border:3px solid #fff;box-shadow:0 10px 22px rgba(10,49,97,.30);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;will-change:transform}
+.fan .c1{--x:-76%;--r:-12deg;--s:22%;z-index:1}
+.fan .c2{--x:-40%;--r:-6deg;--s:8%;z-index:2}
+.fan .c4{--x:40%;--r:6deg;--s:-8%;z-index:2}
+.fan .c5{--x:76%;--r:12deg;--s:-22%;z-index:1}
+.fan .c3{--x:0%;--r:0deg;--s:0%;width:42%;z-index:5}
+.fan .c3 img{border:0;border-radius:4px;box-shadow:0 16px 36px rgba(10,49,97,.42)}
+.fan .fc.act{z-index:9}
+.fan .fc.act img{transform:translateX(var(--s)) rotate(calc(var(--r)*-1)) translateY(-12px) scale(1.3);box-shadow:0 24px 50px rgba(10,49,97,.5)}
+@media(hover:hover){.fan .fc:hover{z-index:9}.fan .fc:hover img{transform:translateX(var(--s)) rotate(calc(var(--r)*-1)) translateY(-12px) scale(1.3);box-shadow:0 24px 50px rgba(10,49,97,.5)}}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
 /* price + button */
-.price{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 6px}
+.price{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:10px;row-gap:6px;margin:20px 0 6px}
 .price .old{color:var(--muted);text-decoration:line-through;font-size:18px}
 .price .now{font:700 30px/1 Oswald;color:var(--navy)}
-.price .flag{background:var(--gold);color:#3a2c00;font:800 11px/1 "Libre Franklin";letter-spacing:1px;padding:5px 7px;border-radius:3px}
+.price .flag{flex-basis:100%;display:flex;justify-content:center}.price .flag span{background:var(--red);color:#fff;font:800 11px/1 "Libre Franklin";letter-spacing:1.2px;padding:6px 11px;border-radius:30px;box-shadow:0 3px 8px rgba(179,25,66,.3)}
 .btn{display:block;width:100%;max-width:524px;margin:0 auto;background:linear-gradient(#FDB81E,#E39E0B);color:#0B1F38;text-decoration:none;border-radius:6px;padding:19px 14px;text-align:center;box-shadow:0 6px 0 #146442,0 12px 26px rgba(183,134,43,.35);transition:transform .1s}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #146442}
 .btn strong{display:block;font:800 19px/1.15 "Libre Franklin"}
 .btn small{display:block;font:600 12.5px/1.3 "Libre Franklin";margin-top:4px}
-.once{font-size:12.5px;color:var(--muted);margin-top:8px}
+.once{font-size:12.5px;color:var(--muted);margin:0 0 14px}
 /* bullets */
-.checks{list-style:none;text-align:left;max-width:460px;margin:22px auto 0;display:grid;gap:10px}
-.checks li{display:flex;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15.5px}
+.checks{list-style:none;text-align:left;max-width:460px;margin:14px auto 0;display:grid;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 14px;box-shadow:0 6px 18px rgba(10,49,97,.06)}
+.checks li{display:flex;gap:10px;font-size:15px;line-height:1.38}
 .checks li:before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:1px}
 .checks b{color:var(--navy)}
 /* dog-tag trust grid */
@@ -72,6 +77,14 @@ section{padding:44px 0}
 .dt{position:relative;background:linear-gradient(160deg,#fbfbfb,#e9ecef);border:1px solid #c9ced6;border-radius:16px 16px 16px 16px;padding:12px 10px 10px 30px;font-size:12.5px;line-height:1.3;color:var(--muted)}
 .dt:before{content:"";position:absolute;left:10px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--cream);border:1.5px solid #aab1bb}
 .dt b{display:block;color:var(--navy);font-size:13.5px;margin-bottom:2px}
+.micro{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font:600 13px/1.3 "Libre Franklin";color:var(--muted)}
+.micro span{display:flex;align-items:center;gap:6px}
+.micro svg{width:16px;height:16px;color:var(--green);flex:0 0 auto}
+.upd{display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:14px auto 0;padding:8px 18px 8px 8px;border-radius:40px;background:linear-gradient(90deg,rgba(201,162,39,.18),rgba(255,255,255,.7));border:1px solid rgba(201,162,39,.55);box-shadow:0 8px 20px rgba(10,49,97,.10);text-align:left}
+.upd i{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(46,125,50,.18)}
+.upd i svg{width:19px;height:19px}
+.upd span{font-size:12px;line-height:1.3;color:var(--muted)}
+.upd b{display:block;font-size:14.5px;color:var(--navy)}
 .src{font-size:11.5px;color:var(--muted);max-width:460px;margin:16px auto 0;line-height:1.4}
 /* familiar */
 .pains{display:grid;gap:10px;margin-top:18px}
@@ -84,12 +97,16 @@ section{padding:44px 0}
 .navyband h2{color:#fff}
 .navyband .lead{color:#cfd8e6}
 .navyband .eyebrow{color:#f2c94c}
-.shelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 0 8px}
-.shelf img{flex:0 0 62%;max-width:250px;scroll-snap-align:center;border-radius:6px;box-shadow:0 10px 22px rgba(0,0,0,.35)}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
-.tabs span{font:700 11px/1 "Libre Franklin";letter-spacing:1px;text-transform:uppercase;padding:7px 9px;border-radius:5px 5px 0 0;background:#fff;color:var(--navy)}
-.tabs span:nth-child(3n+1){background:var(--red);color:#fff}
-.tabs span:nth-child(3n+2){background:#f2c94c;color:#3a2c00}
+.conds{text-align:center;color:#fff;font-size:14px;line-height:1.55;max-width:460px;margin:12px auto 0}
+.conds b{color:#f2c94c;font-weight:600}
+.conds span{white-space:nowrap}.conds span:not(:last-child):after{content:" ·";color:#8fa3c2}
+.slider{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);margin:20px -18px 0;padding:14px 0 16px;touch-action:pan-y}
+.track{display:flex;gap:14px;transition:transform .6s cubic-bezier(.3,.7,.2,1);will-change:transform}
+.track img{flex:0 0 58%;max-width:250px;border-radius:6px;box-shadow:0 12px 26px rgba(0,0,0,.4);transition:transform .6s,opacity .6s;opacity:.55;transform:scale(.9);cursor:pointer;user-select:none;-webkit-user-drag:none}
+.track img.on{opacity:1;transform:scale(1)}
+.sdots{display:flex;gap:7px;justify-content:center;margin-top:4px}
+.sdots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer}
+.sdots span.on{background:#f2c94c}
 /* features */
 .feat{display:grid;gap:12px;margin:18px 0 22px}
 .f{display:flex;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px}
@@ -197,11 +214,11 @@ details p{padding:0 14px 14px;font-size:15px;color:var(--muted)}
 .final .sm{color:var(--muted);font-size:14px;margin-bottom:12px}
 footer{background:var(--navy);color:#cfd8e6;font-size:12px;line-height:1.5;padding:26px 0 30px;text-align:center}
 footer a{color:#fff}
-@media(min-width:700px){.hero h1{font-size:52px}h2{font-size:36px}.car{height:300px}.car img{height:292px}}
+@media(min-width:700px){.hero h1{font-size:52px}h2{font-size:36px}}
 </style>
 </head>
 <body>
-<div class="stripes"></div>
+<div class="flagbar" aria-hidden="true"></div>
 <div class="topbar">⚡ Launch price available today only <b id="hoy">12/1</b></div>
 
 <!-- 1 · HERO -->
@@ -210,17 +227,14 @@ footer a{color:#fff}
   <span class="tag">2027 Edition · <i>By condition</i></span>
   <h1>The VA <span>Condition</span> Guide</h1>
   <p class="sub">See <b>exactly how VA rates your condition</b>, what the examiner measures and the proof to bring. <b>No consultant taking a cut of your back pay.</b></p>
-  <div class="car" id="car">
-   <img src="img/cover.webp" alt="The VA Condition Guide cover" width="440" height="660" fetchpriority="high">
-   <img src="img/p-knee.webp" alt="Knee chapter" width="440" height="660">
-   <img src="img/p-math.webp" alt="VA math page" width="440" height="660">
-   <img src="img/p-exam.webp" alt="C&P exam page" width="440" height="660">
-   <img src="img/p-itf.webp" alt="Intent to File page" width="440" height="660">
+  <div class="fan" id="fan">
+   <div class="fc c1"><img src="img/p-math.webp" alt="VA math page" width="720" height="1080"></div>
+   <div class="fc c2"><img src="img/p-knee.webp" alt="Knee chapter" width="720" height="1080"></div>
+   <div class="fc c5"><img src="img/p-itf.webp" alt="Intent to File page" width="720" height="1080"></div>
+   <div class="fc c4"><img src="img/p-exam.webp" alt="C&amp;P exam page" width="720" height="1080"></div>
+   <div class="fc c3"><img src="img/cover.webp" alt="The VA Condition Guide cover" width="720" height="1080" fetchpriority="high"></div>
   </div>
-  <div class="dots" id="dots"></div>
-  <div class="price"><span class="flag">TODAY ONLY</span><span class="old">$97</span><span class="now">$27</span></div>
-  <a class="btn" href="#offer"><strong>Get my VA Condition Guide</strong><small>Instant access · 30-day money-back guarantee</small></a>
-  <p class="once">One-time payment · No subscription · Instant PDF</p>
+  <p class="hint">Tap a page to see it up close</p>
 
   <ul class="checks">
    <li><span><b>Knee, back, tinnitus, PTSD and 8 more:</b> how VA rates each one, in plain English</span></li>
@@ -232,14 +246,18 @@ footer a{color:#fff}
    <li><span><b>VA's newest rates</b>, updated for the 2027 increase, from 10% to 100%</span></li>
   </ul>
 
+  <div class="price"><span class="flag"><span>TODAY ONLY</span></span><span class="old">$97</span><span class="now">$27</span></div>
+  <p class="once">One-time payment · No subscription · Instant PDF</p>
+  <a class="btn" href="#offer"><strong>Get my VA Condition Guide</strong><small>Instant access · 30-day money-back guarantee</small></a>
+
   <div class="tags6">
    <div class="dt"><b>Not from the VA</b>An independent, plain-English guide.</div>
    <div class="dt"><b>Instant download</b>On the next screen + a copy by email.</div>
-   <div class="dt"><b>Made to print</b>Large type, tabbed by condition.</div>
+   <div class="dt"><b>Phone or print</b>Large type, tabbed by condition.</div>
    <div class="dt"><b>Denied before?</b>Your 3 review options, step by step.</div>
-   <div class="dt"><b>Secure checkout</b>All major cards · Apple Pay · Google Pay</div>
-   <div class="dt"><b>Updated for 2027</b>New rates + free update if VA changes the rules.</div>
   </div>
+  <div class="micro"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg> Secure checkout</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg> All major cards · Apple Pay · Google Pay</span></div>
+  <div class="upd"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></i><span><b>Updated for 2026–2027</b>2026 rates + free update with VA's 2027 rates</span></div>
   <p class="src">Every rule checked against 38 CFR Part 4 and VA.gov in December 2026 · Independent guide, not affiliated with the VA · Not a claims representative</p>
  </div>
 </header>
@@ -268,14 +286,20 @@ footer a{color:#fff}
   <span class="eyebrow">12 condition chapters</span>
   <h2>Find your condition. Follow the steps.</h2>
   <p class="lead">Every chapter works the same way and ends with a "Your next step" box, so you act instead of just reading.</p>
-  <div class="tabs"><span>Knee</span><span>Back</span><span>Sciatica</span><span>Shoulder</span><span>Ankle</span><span>PTSD</span><span>Tinnitus</span><span>Hearing</span><span>Migraine</span><span>Sleep apnea</span><span>Scars</span><span>Stomach</span></div>
-  <div class="shelf">
-   <img src="img/p-knee.webp" alt="Knee chapter page" width="440" height="660" loading="eager">
-   <img src="img/p-ptsd.webp" alt="PTSD chapter page" width="440" height="660" loading="eager">
-   <img src="img/p-apnea.webp" alt="Sleep apnea chapter page" width="440" height="660" loading="eager">
-   <img src="img/p-tinnitus.webp" alt="Tinnitus chapter page" width="440" height="660" loading="eager">
-   <img src="img/cover.webp" alt="Guide cover" width="440" height="660" loading="eager">
+  <p class="conds"><b>The 12 chapters:</b> <span>knee</span> <span>back</span> <span>sciatica</span> <span>shoulder</span> <span>ankle</span> <span>PTSD</span> <span>tinnitus</span> <span>hearing loss</span> <span>migraine</span> <span>sleep apnea</span> <span>scars</span> <span>stomach</span></p>
+  <div class="slider" id="slider">
+   <div class="track" id="track">
+   <img src="img/cover.webp" alt="Guide cover" width="720" height="1080" loading="lazy" decoding="async" draggable="false">
+   <img src="img/p-knee.webp" alt="Knee chapter page" width="720" height="1080" loading="lazy" decoding="async" draggable="false">
+   <img src="img/p-ptsd.webp" alt="PTSD chapter page" width="720" height="1080" loading="lazy" decoding="async" draggable="false">
+   <img src="img/p-apnea.webp" alt="Sleep apnea chapter page" width="720" height="1080" loading="lazy" decoding="async" draggable="false">
+   <img src="img/p-tinnitus.webp" alt="Tinnitus chapter page" width="720" height="1080" loading="lazy" decoding="async" draggable="false">
+   <img src="img/p-exam.webp" alt="C&amp;P exam page" width="720" height="1080" loading="lazy" decoding="async" draggable="false">
+   <img src="img/p-math.webp" alt="VA math page" width="720" height="1080" loading="lazy" decoding="async" draggable="false">
+   <img src="img/p-itf.webp" alt="Intent to File page" width="720" height="1080" loading="lazy" decoding="async" draggable="false">
+   </div>
   </div>
+  <div class="sdots" id="sdots"></div>
  </div>
 </section>
 
@@ -432,7 +456,7 @@ footer a{color:#fff}
  <div class="wrap">
   <h2>Your whole claim, mapped by condition, for less than 5 days of a 10% rating</h2>
   <p class="sm">A 10% rating pays about $180 a month. The guide costs $27, once.</p>
-  <div class="price"><span class="flag">TODAY ONLY</span><span class="old">$97</span><span class="now">$27</span></div>
+  <div class="price"><span class="flag"><span>TODAY ONLY</span></span><span class="old">$97</span><span class="now">$27</span></div>
   <a class="btn" href="#offer"><strong>Get instant access</strong><small>Cards · Apple Pay · Google Pay · 30-day guarantee</small></a>
  </div>
 </section>
@@ -445,28 +469,31 @@ footer a{color:#fff}
   <p style="margin-top:8px"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refund policy</a> · <a href="terms.html#contact">Contact</a></p>
  </div>
 </footer>
-<div class="stripes"></div>
+<div class="flagbar" aria-hidden="true"></div>
 
 <script>
 (function(){
  var d=new Date(),m=["January","February","March","April","May","June","July","August","September","October","November","December"];
  document.getElementById('hoy').textContent=(d.getMonth()+1)+'/'+d.getDate();
  document.getElementById('hoy2').textContent=m[d.getMonth()]+' '+d.getDate();
- var c=document.getElementById('car'),im=[].slice.call(c.querySelectorAll('img')),dots=document.getElementById('dots'),i=0,hold=false,t;
- im.forEach(function(_,k){var s=document.createElement('span');dots.appendChild(s)});
- var ds=[].slice.call(dots.children);
- function draw(){var n=im.length;im.forEach(function(e,k){e.className=k===i?'on':(k===(i-1+n)%n?'l':(k===(i+1)%n?'r':''))});ds.forEach(function(e,k){e.className=k===i?'on':''})}
- function next(){if(!hold){i=(i+1)%im.length;draw()}}
- draw();t=setInterval(next,2600);
- var x0=null,stop=false;
- function pause(){hold=true;stop=true;clearInterval(t)}
- c.addEventListener('touchstart',function(e){pause();x0=e.touches[0].clientX},{passive:true});
- c.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>30){i=(i+(dx<0?1:im.length-1))%im.length;hold=false;var h=i;draw();hold=true}},{passive:true});
- c.addEventListener('mousedown',pause);
- c.addEventListener('click',function(e){var r=c.getBoundingClientRect();if(e.clientX>r.left+r.width*0.7){i=(i+1)%im.length;draw()}else if(e.clientX<r.left+r.width*0.3){i=(i+im.length-1)%im.length;draw()}});
+ var fan=document.getElementById('fan'),fc=[].slice.call(fan.querySelectorAll('.fc'));
+ fc.forEach(function(e){e.addEventListener('click',function(){var on=e.classList.contains('act');fc.forEach(function(x){x.classList.remove('act')});if(!on)e.classList.add('act')})});
+ document.addEventListener('click',function(ev){if(!fan.contains(ev.target))fc.forEach(function(x){x.classList.remove('act')})});
 })();
-(function(){var sh=document.querySelector('.shelf');if(!sh)return;var stop=false,t=setInterval(function(){if(stop)return;var it=sh.children,w=it[0].getBoundingClientRect().width+12;var n=Math.round(sh.scrollLeft/w)+1;if(n>=it.length)n=0;sh.scrollTo({left:n*w,behavior:'smooth'})},2600);
-['touchstart','mousedown','wheel'].forEach(function(ev){sh.addEventListener(ev,function(){stop=true;clearInterval(t)},{passive:true})});})();
+(function(){
+ var sl=document.getElementById('slider'),tr=document.getElementById('track'),im=[].slice.call(tr.children),dots=document.getElementById('sdots'),i=0,hover=false,stopped=false,x0=null;
+ im.forEach(function(_,k){var d=document.createElement('span');d.addEventListener('click',function(){stopped=true;go(k)});dots.appendChild(d)});
+ var ds=[].slice.call(dots.children);
+ function go(k){i=(k+im.length)%im.length;var a=im[i],off=a.offsetLeft+a.offsetWidth/2-sl.offsetWidth/2;tr.style.transform='translateX('+(-off)+'px)';im.forEach(function(e,n){e.classList.toggle('on',n===i)});ds.forEach(function(e,n){e.classList.toggle('on',n===i)})}
+ setInterval(function(){if(!hover&&!stopped)go(i+1)},2600);
+ sl.addEventListener('mouseenter',function(){hover=true});
+ sl.addEventListener('mouseleave',function(){hover=false});
+ im.forEach(function(e,n){e.addEventListener('click',function(){stopped=true;go(n)})});
+ sl.addEventListener('touchstart',function(e){stopped=true;x0=e.touches[0].clientX},{passive:true});
+ sl.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>30)go(i+(dx<0?1:-1));x0=null},{passive:true});
+ window.addEventListener('resize',function(){go(i)});
+ go(0);
+})();
 </script>
 </body>
 </html>
