@@ -8,7 +8,8 @@
 <!-- PIXEL: entra aqui no <head>, logo na abertura, quando a conta de anúncios separada estiver criada -->
 <link rel="preload" as="font" type="font/woff2" href="fonts/oswald-latin-700-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/libre-franklin-latin-400-normal.woff2" crossorigin>
-<link rel="preload" as="image" href="img/cover.webp">
+<link rel="preload" as="image" href="img/h-cover.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/libre-franklin-latin-800-normal.woff2" crossorigin>
 <style>
 @font-face{font-family:Oswald;font-weight:500;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:Oswald;font-weight:700;font-display:swap;src:url(fonts/oswald-latin-700-normal.woff2) format("woff2")}
@@ -27,12 +28,11 @@ h2{font-size:30px;text-align:center;margin-bottom:12px}
 .eyebrow{display:block;text-align:center;font:600 12px/1 "Libre Franklin";letter-spacing:2.5px;text-transform:uppercase;color:var(--red);margin-bottom:10px}
 .lead{text-align:center;color:var(--muted);font-size:16px;max-width:460px;margin:0 auto}
 section{padding:44px 0}
-.flagbar{position:relative;height:18px;background:repeating-linear-gradient(180deg,var(--red) 0 2.57px,#fff 2.57px 5.14px)}
-.flagbar:before{content:"";position:absolute;left:0;top:0;bottom:0;width:34%;max-width:240px;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9'%3E%3Cpath fill='%23fff' d='M3 1.2l.6 1.5 1.6.1-1.2 1 .4 1.6L3 4.5l-1.4.9.4-1.6-1.2-1 1.6-.1z'/%3E%3Cpath fill='%23fff' d='M9 5.7l.6 1.5 1.6.1-1.2 1 .4 1.6L9 9l-1.4.9.4-1.6-1.2-1 1.6-.1z'/%3E%3C/svg%3E") 0 0/12px 9px repeat}
-.rule{height:10px;background:repeating-linear-gradient(180deg,var(--red) 0 2px,#fff 2px 4px);border-top:1px solid #fff}
+.rule{height:3px;background:var(--red)}
 /* top bar */
-.topbar{background:var(--navy);color:#fff;text-align:center;font:600 14px/1 "Libre Franklin";padding:9px 8px}
-.topbar b{background:var(--red);color:#fff;border-radius:4px;padding:3px 7px;margin-left:6px;font-weight:800}
+.topbar{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--navy);color:#fff;font:600 14px/1 "Libre Franklin";padding:9px 8px;white-space:nowrap}
+.mflag{width:19px;height:12px;flex:0 0 auto;border-radius:2px}
+.topbar b{background:var(--red);color:#fff;border-radius:4px;padding:3px 7px;font-weight:800}
 /* hero */
 .hero{position:relative;padding:12px 0 30px;background:var(--cream);overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(10,49,97,.07) 1.2px,transparent 1.6px);background-size:22px 22px;pointer-events:none}
@@ -59,8 +59,8 @@ section{padding:44px 0}
 .hint{font-size:12px;color:var(--muted);margin-top:4px}
 /* price + button */
 .price{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:10px;row-gap:6px;margin:20px 0 6px}
-.price .old{color:var(--muted);text-decoration:line-through;font-size:18px}
-.price .now{font:700 30px/1 Oswald;color:var(--navy)}
+.price .old{color:var(--muted);text-decoration:line-through;font:600 24px/1 Oswald}
+.price .now{font:700 54px/1 Oswald;color:var(--navy)}
 .price .flag{flex-basis:100%;display:flex;justify-content:center}.price .flag span{background:var(--red);color:#fff;font:800 11px/1 "Libre Franklin";letter-spacing:1.2px;padding:6px 11px;border-radius:30px;box-shadow:0 3px 8px rgba(179,25,66,.3)}
 .btn{display:block;width:100%;max-width:524px;margin:0 auto;background:linear-gradient(#FDB81E,#E39E0B);color:#0B1F38;text-decoration:none;border-radius:6px;padding:19px 14px;text-align:center;box-shadow:0 6px 0 #146442,0 12px 26px rgba(183,134,43,.35);transition:transform .1s}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #146442}
@@ -68,12 +68,12 @@ section{padding:44px 0}
 .btn small{display:block;font:600 12.5px/1.3 "Libre Franklin";margin-top:4px}
 .once{font-size:12.5px;color:var(--muted);margin:0 0 14px}
 /* bullets */
-.checks{list-style:none;text-align:left;max-width:460px;margin:14px auto 0;display:grid;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 14px;box-shadow:0 6px 18px rgba(10,49,97,.06)}
+.checks{list-style:none;text-align:left;max-width:524px;margin:14px auto 0;display:grid;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 14px;box-shadow:0 6px 18px rgba(10,49,97,.06)}
 .checks li{display:flex;gap:10px;font-size:15px;line-height:1.38}
 .checks li:before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:1px}
 .checks b{color:var(--navy)}
 /* dog-tag trust grid */
-.tags6{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;margin:18px auto 0;text-align:left}
+.tags6{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:524px;margin:18px auto 0;text-align:left}
 .dt{position:relative;background:linear-gradient(160deg,#fbfbfb,#e9ecef);border:1px solid #c9ced6;border-radius:16px 16px 16px 16px;padding:12px 10px 10px 30px;font-size:12.5px;line-height:1.3;color:var(--muted)}
 .dt:before{content:"";position:absolute;left:10px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--cream);border:1.5px solid #aab1bb}
 .dt b{display:block;color:var(--navy);font-size:13.5px;margin-bottom:2px}
@@ -218,8 +218,7 @@ footer a{color:#fff}
 </style>
 </head>
 <body>
-<div class="flagbar" aria-hidden="true"></div>
-<div class="topbar">⚡ Launch price available today only <b id="hoy">12/1</b></div>
+<div class="topbar"><svg class="mflag" viewBox="0 0 19 12" aria-hidden="true"><rect width="19" height="12" fill="#fff"/><path d="M0 0h19v1.4H0zm0 2.8h19v1.4H0zm0 2.8h19v1.4H0zm0 2.8h19v1.4H0zm0 2.8h19V12H0z" fill="#B31942"/><rect width="8" height="6.5" fill="#0A3161"/></svg>Launch price available today only <b id="hoy">12/1</b></div>
 
 <!-- 1 · HERO -->
 <header class="hero">
@@ -228,11 +227,11 @@ footer a{color:#fff}
   <h1>The VA <span>Condition</span> Guide</h1>
   <p class="sub">See <b>exactly how VA rates your condition</b>, what the examiner measures and the proof to bring. <b>No consultant taking a cut of your back pay.</b></p>
   <div class="fan" id="fan">
-   <div class="fc c1"><img src="img/p-math.webp" alt="VA math page" width="720" height="1080"></div>
-   <div class="fc c2"><img src="img/p-knee.webp" alt="Knee chapter" width="720" height="1080"></div>
-   <div class="fc c5"><img src="img/p-itf.webp" alt="Intent to File page" width="720" height="1080"></div>
-   <div class="fc c4"><img src="img/p-exam.webp" alt="C&amp;P exam page" width="720" height="1080"></div>
-   <div class="fc c3"><img src="img/cover.webp" alt="The VA Condition Guide cover" width="720" height="1080" fetchpriority="high"></div>
+   <div class="fc c1"><img src="img/h-p-math.webp" alt="VA math page" width="300" height="450"></div>
+   <div class="fc c2"><img src="img/h-p-knee.webp" alt="Knee chapter" width="300" height="450"></div>
+   <div class="fc c5"><img src="img/h-p-itf.webp" alt="Intent to File page" width="300" height="450"></div>
+   <div class="fc c4"><img src="img/h-p-exam.webp" alt="C&amp;P exam page" width="300" height="450"></div>
+   <div class="fc c3"><img src="img/h-cover.webp" alt="The VA Condition Guide cover" width="400" height="600" fetchpriority="high"></div>
   </div>
   <p class="hint">Tap a page to see it up close</p>
 
@@ -469,7 +468,6 @@ footer a{color:#fff}
   <p style="margin-top:8px"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refund policy</a> · <a href="terms.html#contact">Contact</a></p>
  </div>
 </footer>
-<div class="flagbar" aria-hidden="true"></div>
 
 <script>
 (function(){
