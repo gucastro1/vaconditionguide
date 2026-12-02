@@ -74,9 +74,8 @@ section{padding:44px 0}
 .checks b{color:var(--navy)}
 /* dog-tag trust grid */
 .tags6{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:524px;margin:18px auto 0;text-align:left}
-.dt{position:relative;background:linear-gradient(160deg,#fbfbfb,#e9ecef);border:1px solid #c9ced6;border-radius:16px 16px 16px 16px;padding:12px 10px 10px 30px;font-size:12.5px;line-height:1.3;color:var(--muted)}
-.dt:before{content:"";position:absolute;left:10px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--cream);border:1.5px solid #aab1bb}
-.dt b{display:block;color:var(--navy);font-size:13.5px;margin-bottom:2px}
+.dt{background:#fff;border:1px solid #e6d9b4;border-radius:14px;padding:11px 12px;font-size:13px;line-height:1.35;color:var(--ink);text-align:left;box-shadow:0 3px 10px rgba(10,49,97,.05)}
+.dt b{display:block;color:#8A6316;font-size:14px;margin-bottom:2px}
 .micro{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font:600 13px/1.3 "Libre Franklin";color:var(--muted)}
 .micro span{display:flex;align-items:center;gap:6px}
 .micro svg{width:16px;height:16px;color:var(--green);flex:0 0 auto}
@@ -250,10 +249,10 @@ section .btn{margin-top:22px}
 .cases{display:grid;gap:10px;margin-top:16px}
 .case{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .case .av{flex:0 0 auto;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 22px Oswald;color:#fff;background:var(--c)}
-.case>div:nth-child(2){flex:1 1 0;min-width:0}
+.case>div:nth-child(2){flex:0 0 auto}
 .case b{font:700 17px/1.1 Oswald;text-transform:uppercase;color:var(--navy);display:block}
-.case>div:nth-child(2) span{display:block;font-size:13px;line-height:1.3;color:var(--muted);margin-top:2px}
-.case .calc{margin-left:auto;text-align:right;font:600 12.5px/1.25 "Libre Franklin";color:var(--muted);max-width:50%}
+.case>div:nth-child(2) span{display:block;white-space:nowrap;font-size:13px;line-height:1.3;color:var(--muted);margin-top:2px}
+.case .calc{flex:1 1 auto;min-width:0;margin-left:auto;text-align:right;font:600 12.5px/1.25 "Libre Franklin";color:var(--muted)}
 .case .calc strong{display:block;font:700 17px/1.15 Oswald;color:var(--green);margin-top:2px}
 .fine{text-align:center;font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.45}
 /* 10 · guarantee */
@@ -284,6 +283,8 @@ section .btn{margin-top:22px}
 footer{background:#061a42;color:#8c99b5;font-size:12.5px;line-height:1.6;text-align:center;padding:26px 0 34px}
 footer b{color:#d8e2ee}
 footer a{color:#d8e2ee}
+h1,h2,h3,.eyebrow,.who div,.trust div,.pname,.more,.choose span,.btn strong,.btn small,.dt b{text-wrap:balance}
+p,li,.pain span,.ideal span,.dt,.case span,.calc,.faq p,.feat p,.btx p,.peek p,.sub2,.turn,.vs li span,.basicrow li span,.incl li span{text-wrap:pretty}
 @media(min-width:700px){.hero h1{font-size:52px}h2{font-size:36px}}
 @media(max-width:359px){.who{grid-template-columns:repeat(2,1fr)}}
 </style>
@@ -296,7 +297,7 @@ footer a{color:#d8e2ee}
  <div class="wrap">
   <span class="tag">2027 Edition · <i>36 visual pages</i></span>
   <h1>The VA <span>Condition</span> Guide</h1>
-  <p class="sub">See <b>exactly how VA rates your condition</b>, what the examiner measures and the proof to bring. <b>No consultant taking a cut of your back pay.</b></p>
+  <p class="sub">See <b>exactly how VA rates your condition</b>, what the examiner measures and the proof to bring. <b>No consultant taking a cut of your back pay.</b> Simple, visual, condition by condition.</p>
   <div class="fan" id="fan">
    <div class="fc c1"><img src="img/h-p-math.webp" alt="VA math page" width="300" height="450"></div>
    <div class="fc c2"><img src="img/h-p-knee.webp" alt="Knee chapter" width="300" height="450"></div>
@@ -327,7 +328,7 @@ footer a{color:#d8e2ee}
    <div class="dt"><b>Denied before?</b>Your 3 review options, step by step.</div>
   </div>
   <div class="micro"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg> Secure checkout</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg> All major cards · Apple Pay · Google Pay</span></div>
-  <div class="upd"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></i><span><b>Updated for 2026–2027</b>2026 rates + free update with VA's 2027 rates</span></div>
+  <div class="upd"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></i><span><b>Updated for 2026–2027</b>2026 rates + free 2027 update</span></div>
   <p class="src">Every rule checked against 38 CFR Part 4 and VA.gov in December 2026 · Independent guide, not affiliated with the VA · Not a claims representative</p>
  </div>
 </header>
@@ -338,10 +339,10 @@ footer a{color:#d8e2ee}
   <span class="eyebrow">Does this sound familiar?</span>
   <h2>You served. Then the <em>paperwork</em> started.</h2>
   <div class="pains">
-   <div class="pain"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></span><span>You told the examiner you were <b>"fine"</b>, because that's what you've said for 20 years.</span></div>
-   <div class="pain"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></span><span>The exam was over <b>in minutes</b>. The rating it produced stays with you for years.</span></div>
+   <div class="pain"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></span><span>You told the examiner you were <b>"fine"</b>, like you have for 20 years.</span></div>
+   <div class="pain"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></span><span>The exam took <b>minutes</b>. The rating it produced stays for years.</span></div>
    <div class="pain"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></span><span>You got <b>10% for something that hurts every day</b>, and nobody explained why.</span></div>
-   <div class="pain"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></span><span>You're not sure if your back, your sleep or <b>the ringing in your ears</b> even count.</span></div>
+   <div class="pain"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></span><span>You're not sure if your back, your sleep or <b>ringing ears</b> even count.</span></div>
    <div class="pain"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></span><span>Someone offered to "help", <b>in exchange for a cut of your back pay</b>.</span></div>
   </div>
   <p class="turn">Your claim is <b>simpler than it looks</b>. Nobody ever showed you <b>how VA reads it</b>.</p>
@@ -391,11 +392,11 @@ footer a{color:#d8e2ee}
   <span class="eyebrow">Who it's for</span>
   <h2>This guide is for you if you <em>want to…</em></h2>
   <div class="ideal">
-   <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Know how VA rates your condition</b> before the exam, not after the letter</span></div>
-   <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Walk into your C&amp;P exam <b>prepared and honest</b> about your worst days</span></div>
-   <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Find the <b>secondary conditions</b> you may be leaving on the table</span></div>
+   <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Know how VA rates your condition</b> before the exam</span></div>
+   <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Walk into your C&amp;P exam <b>prepared and honest</b></span></div>
+   <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Find the <b>secondary conditions</b> you may be missing</span></div>
    <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Check your <b>combined rating and back pay</b> yourself</span></div>
-   <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Never sign away <b>a % of your back pay</b></span></div>
+   <div><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Never give away <b>a cut of your back pay</b></span></div>
   </div>
   <div class="who"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Knee, back &amp; joints</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>PTSD &amp; mental health</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Sleep, hearing &amp; tinnitus</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg>Family helping a veteran</div></div>
   <a class="btn" href="#offer"><strong>Get instant access</strong><small>Instant access · 30-day money-back guarantee</small></a>
@@ -453,7 +454,7 @@ footer a{color:#d8e2ee}
      <li class="bo"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Bonus 2:</b> Secondary Conditions Finder</span><span class="gr">FREE</span></li>
      <li class="bo"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Bonus 3:</b> Statement Builder</span><span class="gr">FREE</span></li>
      <li class="bo"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Bonus 4:</b> 30-Day Flare-Up Diary</span><span class="gr">FREE</span></li>
-     <li class="up"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M21 4v5h-5M3 20v-5h5"/></svg></span><span><b>2027 update included:</b> new VA rates sent to your email</span><span class="gr">INCLUDED</span></li>
+     <li class="up"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M21 4v5h-5M3 20v-5h5"/></svg></span><span><b>2027 update:</b> new VA rates by email</span><span class="gr">INCLUDED</span></li>
     </ul>
     <div class="pricebox"><div class="from">Regular price <s>$97</s> — today only:</div><div class="now"><small>$</small>27 <i>USD</i></div><div class="one">One-time payment · no subscription</div><div class="pays"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg> All major cards</span><span>Apple Pay · Google Pay</span></div></div>
     <a class="btn" href="#CHECKOUT_COMPLETE"><strong>Get the Complete Guide</strong><small>Instant access</small></a>
@@ -479,14 +480,14 @@ footer a{color:#d8e2ee}
   <span class="eyebrow">Do the math</span>
   <h2>A claim consultant vs. <em>your guide, once</em></h2>
   <div class="vs">
-   <div class="a"><small>Unaccredited claim consultant</small><div class="big">$5,665</div><div class="per">5× a 50% monthly rate · a common fee</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Paid from your own back pay or increase</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Not allowed to charge for initial VA claim help</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>You still don't know how VA rated you</span></li></ul></div>
-   <div class="b"><small>The VA Condition Guide</small><div class="big">$27</div><div class="per">one time</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="#f2c94c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>You know how VA rates your condition</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="#f2c94c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>You arrive prepared, alone or with a free VSO</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="#f2c94c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Yours to keep, with VA's current rates</span></li></ul></div>
+   <div class="a"><small>Unaccredited claim consultant</small><div class="big">$5,665</div><div class="per">5× a 50% monthly rate · a common fee</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Paid out of your own back pay</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Not allowed to charge for initial VA claim help</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span>You still don't know how VA rated you</span></li></ul></div>
+   <div class="b"><small>The VA Condition Guide</small><div class="big">$27</div><div class="per">one time</div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="#f2c94c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>You know how VA rates you</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="#f2c94c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>You arrive prepared, alone or with a free VSO</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="#f2c94c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Yours to keep, with VA's current rates</span></li></ul></div>
   </div>
   <p class="sub2" style="margin-top:22px">The three veterans in the guide, and what each step is worth:</p>
   <div class="cases">
-   <div class="case" style="--c:#0A3161"><div class="av">M</div><div><b>Mike</b><span>Army · back, knee, tinnitus</span></div><div class="calc">VA math done right<strong>60% · $1,435.02/mo</strong></div></div>
-   <div class="case" style="--c:#B31942"><div class="av">L</div><div><b>Linda</b><span>Air Force · sleep apnea</span></div><div class="calc">claimed as secondary<strong>the link VA needs</strong></div></div>
-   <div class="case" style="--c:#2E7D32"><div class="av">E</div><div><b>Earl</b><span>Vietnam era · hearing, tinnitus</span></div><div class="calc">first claim, decades later<strong>still not too late</strong></div></div>
+   <div class="case" style="--c:#0A3161"><div class="av">M</div><div><b>Mike</b><span>Army</span></div><div class="calc">back, knee &amp; tinnitus<strong>60% · $1,435.02/mo</strong></div></div>
+   <div class="case" style="--c:#B31942"><div class="av">L</div><div><b>Linda</b><span>Air Force</span></div><div class="calc">sleep apnea, as secondary<strong>the link VA needs</strong></div></div>
+   <div class="case" style="--c:#2E7D32"><div class="av">E</div><div><b>Earl</b><span>Vietnam era</span></div><div class="calc">first claim, decades later<strong>still not too late</strong></div></div>
   </div>
   <p class="fine">Illustrative examples using VA's 2026 rates for a veteran with no dependents (effective December 1, 2025). Your rating depends on your own evidence and VA's decision.</p>
  </div>
@@ -506,12 +507,12 @@ footer a{color:#d8e2ee}
   <h2>Frequently asked questions</h2>
   <div class="faq">
    <details><summary>Is this from the VA?</summary><p>No. It's an independent educational guide that explains VA's own published rules in plain English. We will never ask for your VA.gov, ID.me or Login.gov details.</p></details>
-   <details><summary>Can't I get free help?</summary><p>Yes, and you should know about it. Accredited Veterans Service Organizations (VSOs) help for free, and filing a claim is free. The guide helps you understand your condition and arrive prepared, whether you file alone or with a VSO.</p></details>
-   <details><summary>Is it safe to pay?</summary><p>Yes. Checkout is encrypted and accepts all major cards, Apple Pay and Google Pay. You get a receipt by email and you're covered by the 30-day money-back guarantee.</p></details>
-   <details><summary>I was already denied. Is it for me?</summary><p>Yes. Pages 34 to 36 walk you through reading your decision letter and choosing between a Supplemental Claim, a Higher-Level Review and a Board Appeal, and the 1-year window to keep your effective date.</p></details>
-   <details><summary>Does it cover my condition?</summary><p>It has 2 full pages on each of 12 of the most common conditions VA rates: knee, back, sciatica, shoulder, ankle, PTSD, tinnitus, hearing loss, migraine, sleep apnea, scars and stomach. The process pages (filing, the exam, VA math, reviews) apply to any condition.</p></details>
-   <details><summary>Is this legal or medical advice?</summary><p>No. It's general education. It doesn't file or prepare claims for you, it makes no promise about any rating, and it tells you when free accredited help is the right next step.</p></details>
-   <details><summary>Can I print it?</summary><p>Yes. It's a PDF in US Letter size with large type and condition tabs. It reads well on your phone and prints at home. The bonuses are designed to be printed and filled in.</p></details>
+   <details><summary>Can't I get free help?</summary><p>Yes. Accredited Veterans Service Organizations (VSOs) help for free, and filing is free. The guide helps you understand your condition and arrive prepared, alone or with a VSO.</p></details>
+   <details><summary>Is it safe to pay?</summary><p>Yes. Checkout is encrypted and accepts all major cards, Apple Pay and Google Pay. You get a receipt by email, and the 30-day money-back guarantee covers you.</p></details>
+   <details><summary>I was already denied. Is it for me?</summary><p>Yes. Pages 34 to 36 show how to read your decision letter, the 3 review options and the 1-year window that protects your effective date.</p></details>
+   <details><summary>Does it cover my condition?</summary><p>It has 2 pages on each of 12 common conditions VA rates. The process pages (filing, the exam, VA math, reviews) apply to any condition.</p></details>
+   <details><summary>Is this legal or medical advice?</summary><p>No. It's general education. It doesn't file claims for you, promises no rating, and tells you when free accredited help is the right next step.</p></details>
+   <details><summary>Can I print it?</summary><p>Yes. It's a PDF in US Letter size with large type and condition tabs. It reads well on a phone and prints at home.</p></details>
    <details><summary>How do I receive it?</summary><p>Right after checkout you get your download page with the guide and the bonuses ready to open, plus a copy by email. Instant access.</p></details>
   </div>
  </div>
